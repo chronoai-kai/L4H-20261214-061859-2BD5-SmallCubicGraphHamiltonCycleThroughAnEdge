@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "at most eight",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), n ≤ 8 → graphCubic G →\n    G.Connected → (∀ u v, G.Adj u v → ¬ G.IsBridge s(u, v)) →\n      ∀ f ∈ G.edgeSet, edgeHasHamiltonCycle G f",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-2d39bb038d2cadf10817f1799d9544700900ed95",
+  "reading": {
+    "en": {
+      "contribution": "This result supplies the precise graph-theoretic assertion stated in lemma 2.4.",
+      "credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026.",
+      "motivation": "This result supplies the precise graph-theoretic assertion stated in lemma 2.4.",
+      "statement": "In a connected bridgeless simple cubic graph with at most eight vertices, every edge is contained in a Hamilton cycle.",
+      "title": "Hamilton cycles through specified edges of small cubic graphs"
+    },
+    "zh": {
+      "contribution": "该条核对原文给出的图论结论及其量词。",
+      "credit": "Hojin Chu 与 Shinya Fujita，《三正则图中的可移除匹配》，二〇二六年十二月首版 arXiv 预印本。",
+      "motivation": "该条核对原文给出的图论结论及其量词。",
+      "statement": "在顶点数至多为八的连通无桥简单三正则图中，每条边都属于一个哈密顿圈。",
+      "title": "小阶三正则图中经过指定边的哈密顿圈"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-061859-2BD5-SmallCubicGraphHamiltonCycleThroughAnEdge",
+  "review_scope": {
+    "boundary_cases": "Check the exact order threshold and integer rounding in the statement where applicable. A cubic graph with four vertices is the complete graph.",
+    "correspondence": {
+      "conclusion": "In a connected bridgeless simple cubic graph with at most eight vertices, every edge is contained in a Hamilton cycle.",
+      "correspondence": "This result supplies the precise graph-theoretic assertion stated in lemma 2.4.",
+      "definitions": "The selected target file gives the finite graph definitions.",
+      "hypotheses": "Graphs, connectivity and matchings have the scope stated in this result. The order is the number of vertices. The vertex and edge versions of connectivity use their respective deletion rules.",
+      "reviewer": "site-review-cSQSlqi9-5KW_BkHBdYWUqz9vdXiUO5P3DaDGqWsJ0k",
+      "scope": "Page 4, Lemma 2.4",
+      "source_statement": "at most eight"
+    },
+    "dependencies": "Mathlib finite sets, graphs and walks. Multigraph targets label individual edges.",
+    "domains": "Finite vertex sets. Multigraph edge identities and weight domains are explicit where used.",
+    "nonvacuity": "Complete and bipartite cubic graphs supply simple finite controls. Larger-order universal claims quantify every graph above the threshold.",
+    "preparer": "site-publication-2d39bb038d2cadf10817f1799d9544700900ed95",
+    "reviewer": "site-review-cSQSlqi9-5KW_BkHBdYWUqz9vdXiUO5P3DaDGqWsJ0k",
+    "source_sha256": "ae7f31ee90d945cf2ca11966bf5c20468d62b62fded64455f87c95c9ecc823e3",
+    "target_digest": "876445ef6b5e4b33d8439fc89ae2425b3dd4bba5506014aa4731ebaa0a3c7b07"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hojin Chu",
+      "Shinya Fujita"
+    ],
+    "locator": "Page 4, Lemma 2.4",
+    "path": "README.md",
+    "prior_credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026.",
+    "revision": "2d39bb038d2cadf10817f1799d9544700900ed95",
+    "sha256": "ae7f31ee90d945cf2ca11966bf5c20468d62b62fded64455f87c95c9ecc823e3"
+  },
+  "source_digest": "ae7f31ee90d945cf2ca11966bf5c20468d62b62fded64455f87c95c9ecc823e3",
+  "sources": {
+    "README.md": {
+      "sha256": "ae7f31ee90d945cf2ca11966bf5c20468d62b62fded64455f87c95c9ecc823e3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\ndef graphCubic {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ v : Fin n, (G.neighborSet v).ncard = 3\n\ndef edgeHasHamiltonCycle {n : ℕ} (G : SimpleGraph (Fin n)) (f : Sym2 (Fin n)) : Prop :=\n  ∃ v, ∃ p : G.Walk v v, p.IsHamiltonianCycle ∧ f ∈ p.edges\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), n ≤ 8 → graphCubic G →\n    G.Connected → (∀ u v, G.Adj u v → ¬ G.IsBridge s(u, v)) →\n      ∀ f ∈ G.edgeSet, edgeHasHamiltonCycle G f\n",
+    "state": "preparing",
+    "target_digest": "876445ef6b5e4b33d8439fc89ae2425b3dd4bba5506014aa4731ebaa0a3c7b07"
+  },
+  "target_id": "proposition"
+}
