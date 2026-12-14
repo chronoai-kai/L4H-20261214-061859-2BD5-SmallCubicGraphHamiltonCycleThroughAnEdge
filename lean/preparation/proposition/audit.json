@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Cubic simplicity rules out orders below four. At order eight the paper treats the two-edge-cut and three-edge-connected cases.",
+      "clause": "source-claim",
+      "conclusion": "The conclusion places each prescribed edge on a spanning cycle, which is more specific than Hamiltonicity alone.",
+      "definitions": "Each witness is a closed SimpleGraph walk that is Hamiltonian and whose edge list contains the prescribed edge.",
+      "dependencies": "Uses Mathlib IsBridge on unordered edges and IsHamiltonianCycle on closed walks.",
+      "hypotheses": "The graph is finite, simple, cubic, connected and bridgeless, and has order at most eight.",
+      "nonvacuity": "Each edge of the complete graph on four vertices lies on a four-cycle, and the cube is an order-eight case.",
+      "quantifiers": "The conclusion is universal over every edge and the Hamiltonian cycle may vary with that edge.",
+      "scope_and_credit": "The scope and edge quantifier match Lemma 2.4, including the numerical cutoff.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6a47514891d6f3094fc39b718b7dba095d2211f0459ee2ce09bee868ed6ed2e",
+  "repository": "lean4human/L4H-20261214-061859-2BD5-SmallCubicGraphHamiltonCycleThroughAnEdge",
+  "reviewer_operation": "site-review-cSQSlqi9-5KW_BkHBdYWUqz9vdXiUO5P3DaDGqWsJ0k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The conclusion is universal over every edge and the Hamiltonian cycle may vary with that edge. Each witness is a closed SimpleGraph walk that is Hamiltonian and whose edge list contains the prescribed edge. The graph is finite, simple, cubic, connected and bridgeless, and has order at most eight. The conclusion places each prescribed edge on a spanning cycle, which is more specific than Hamiltonicity alone. Cubic simplicity rules out orders below four. At order eight the paper treats the two-edge-cut and three-edge-connected cases. Each edge of the complete graph on four vertices lies on a four-cycle, and the cube is an order-eight case.",
+  "source_digest": "ae7f31ee90d945cf2ca11966bf5c20468d62b62fded64455f87c95c9ecc823e3",
+  "target_id": "proposition"
+}
